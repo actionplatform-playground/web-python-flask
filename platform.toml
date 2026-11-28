@@ -19,3 +19,6 @@ start = "python -m gunicorn --bind 0.0.0.0:${PORT:-8000} 'app:create_app()'"
 
 [gitflow.protection]
 enforce = true
+
+[deploy]
+target = "aws/lambda"
