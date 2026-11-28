@@ -1,0 +1,21 @@
+[project]
+name = "web-python-flask"
+type = "web"
+stack = "python"
+template = "flask"
+ci = "github"
+language = "python"
+
+[source_host]
+kind = "github"
+repo = "actionplatform-playground/web-python-flask"
+
+[release]
+strategy = "semver"
+changelog = "conventional"
+
+[build]
+start = "python -m gunicorn --bind 0.0.0.0:${PORT:-8000} 'app:create_app()'"
+
+[gitflow.protection]
+enforce = true
